@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Codekinda Store</title>
+<style>
+  /* Reset & body */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f0f0;
+}
+
+/* Navigation menu */
+nav {
+  background: #333;
+  color: #fff;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Main content */
+.page-content {
+  padding: 20px;
+  max-width: 800px;
+  margin: 20px auto;
+  background: #fff;
+  border-radius: 5px;
+}
+
+/* Receipt styles */
+.receipt {
+  width: 100%;
+  max-width: 500px;   /* makes it bigger */
+  margin: 40px auto;  /* centers it */
+  padding: 35px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+  font-family: "Courier New", monospace;
+  border-top: 6px solid #4CAF50;
+  font-size: 18px; /* makes text larger */
+}
+
+.receipt h2 {
+  text-align: center;
+  margin-bottom: 5px;
+  font-size: 28px;
+}
+
+.store-name {
+  text-align: center;
+  color: #777;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.line {
+  border-top: 1px dashed #bbb;
+  margin: 15px 0;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+}
+
+.total {
+  font-weight: bold;
+  font-size: 22px;
+}
+
+.buyer {
+  font-size: 15px;
+  margin-top: 15px;
+}
+
+.footer {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 20px;
+  color: #666;
+}
+
+/* Buttons */
+button {
+  display: block;
+  margin: 20px auto;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  background: #333;
+  color: #fff;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #555;
+}
+
+@media print{
+  body{
+    visibility: hidden;
+  }
+
+  #receipt, #receipt * {
+    visibility: visible;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="logo">Codekinda</div>
+  <div class="menu">
+    <a href="#">Home</a>
+    <a href="#">Products</a>
+    <a href="#">Contact</a>
+    <a href="#">Cart</a>
+  </div>
+</nav>
+
+<!-- Main page content -->
+<div class="page-content">
+  <h1>Welcome to MyStore</h1>
+  <p>You made a very nice choice by purchasing Codekinda JavaScript Babysitting Course. This course has a lots of real-world projects in it.</p>
+</div>
+
+<!--Receipt-->
+<div class="receipt" id="receipt">
+
+  <h2>CODEKINDA</h2>
+  <div class="store-name">JavaScript Babysitting Course</div>
+
+  <div class="row">
+    <span>Date</span>
+    <span>2026-03-16</span>
+  </div>
+
+  <div class="line"></div>
+
+  <div class="row">
+    <span>Course Pre‑Order</span>
+    <span>$5.00</span>
+  </div>
+
+  <div class="line"></div>
+
+  <div class="row total">
+    <span>Total Paid</span>
+    <span>$5.00</span>
+  </div>
+
+  <div class="line"></div>
+
+  <div class="buyer">
+    <strong>Buyer:</strong> Chijioke David<br>
+    <strong>Phone:</strong> +2347047164748<br>
+    <strong>Email:</strong> thelordofapps@gmail.com
+  </div>
+
+  <div class="footer">
+    Thank you for your preorder <br>
+    Codekinda JavaScript Babysitting Course
+  </div>
+
+</div>
+
+<!-- Print button -->
+<button onclick="printReceipt()">Print Receipt</button>
+<script>
+  function printReceipt(){
+    window.print();
+  }
+</script>
+</body>
+</html>
